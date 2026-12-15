@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hilirin — Masuk ke Platform AI IPAL</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div style="margin-bottom: 24px;">
+        <span style="font-size:12px;font-weight:700;color:#0F766E;text-transform:uppercase;letter-spacing:.08em;">Platform AI Pengelola IPAL</span>
+        <h1 style="margin:4px 0;font-size:26px;font-weight:800;">Hilirin</h1>
+        <p style="margin:0;font-size:14px;color:#4A5A56;">Air limbah jadi aset. Masuk dengan username atau email.</p>
+      </div>
+
+      <div id="alert-box" style="display:none;padding:12px;border-radius:8px;margin-bottom:16px;font-size:13px;font-weight:600;"></div>
+
+      <!-- Form Login -->
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-id">Username atau Email</label>
+          <input type="text" id="login-id" placeholder="contoh: operator_cikarang" required>
+        </div>
+        <div class="form-group">
+          <label for="login-pass">Password</label>
+          <input type="password" id="login-pass" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-primary">Masuk ke Dasbor</button>
+        <p style="text-align:center;font-size:13px;color:#4A5A56;margin-top:16px;">
+          Belum punya akun fasilitas? <a href="#" id="show-register" style="color:#0F766E;font-weight:700;">Daftar Akun</a>
+        </p>
+      </form>
+
+      <!-- Form Register (Tersembunyi Awalnya) -->
+      <form id="register-form" style="display:none;">
+        <div class="form-group">
+          <label for="reg-username">Username Unik</label>
+          <input type="text" id="reg-username" placeholder="operator_cikarang" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-company">Nama Perusahaan / Kawasan</label>
+          <input type="text" id="reg-company" placeholder="PT Kawasan Industri Cikarang" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email Kerja</label>
+          <input type="email" id="reg-email" placeholder="operator@perusahaan.co.id" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-pass">Password (min. 6 karakter)</label>
+          <input type="password" id="reg-pass" minlength="6" required>
+        </div>
+        <button type="submit" class="btn-primary">Buat Akun & Masuk</button>
+        <p style="text-align:center;font-size:13px;color:#4A5A56;margin-top:16px;">
+          Sudah punya akun? <a href="#" id="show-login" style="color:#0F766E;font-weight:700;">Kembali Login</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

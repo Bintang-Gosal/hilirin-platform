@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hilirin · Dasbor Kepatuhan</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <nav id="sidebar-container" class="sidebar" aria-label="Navigasi utama"></nav>
+
+    <main class="main-content">
+      <header>
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;color:#0F766E;">Dasbor kepatuhan · semua lokasi</span>
+        <h1 style="margin:4px 0;font-size:28px;font-weight:800;">Satu layar untuk semua IPAL</h1>
+      </header>
+
+      <!-- KPI Cards -->
+      <section class="grid-4">
+        <div class="card">
+          <div style="font-size:13px;color:#4A5A56;font-weight:600;">Kepatuhan baku mutu</div>
+          <div class="mono" style="font-size:28px;font-weight:800;color:#0F766E;margin:6px 0;">99,1%</div>
+          <div style="font-size:12px;color:#4A5A56;">SPARING → SIMPEL KLH terhubung</div>
+        </div>
+        <div class="card">
+          <div style="font-size:13px;color:#4A5A56;font-weight:600;">Prediksi Risiko (6 Jam)</div>
+          <div class="mono" id="risk-count" style="font-size:28px;font-weight:800;color:#B42318;margin:6px 0;">2 lokasi</div>
+          <div style="font-size:12px;color:#4A5A56;">Peringatan dini sebelum pelanggaran</div>
+        </div>
+        <div class="card">
+          <div style="font-size:13px;color:#4A5A56;font-weight:600;">Hemat Energi & Kimia</div>
+          <div class="mono" style="font-size:28px;font-weight:800;color:#B45309;margin:6px 0;">Rp109 jt</div>
+          <div style="font-size:12px;color:#4A5A56;">Autopilot aerasi (-11%) & dosis (-15%)</div>
+        </div>
+        <div class="card">
+          <div style="font-size:13px;color:#4A5A56;font-weight:600;">Air Didaur Ulang</div>
+          <div class="mono" style="font-size:28px;font-weight:800;margin:6px 0;">36.355 m³</div>
+          <div style="font-size:12px;color:#4A5A56;">Tersalur ke tenant & pendingin</div>
+        </div>
+      </section>
+
+      <!-- Pemantauan Real-Time & Rekomendasi AI per Lokasi -->
+      <section class="card">
+        <h2 style="margin-top:0;font-size:18px;">Status Lokasi IPAL & Rekomendasi AI Autopilot</h2>
+        <div id="site-monitoring-list"></div>
+      </section>
+
+      <!-- Jejak Audit Tersimpan di Supabase -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h2 style="margin:0;font-size:18px;">Jejak Audit Tersimpan di Supabase</h2>
+          <button id="btn-simpan-log" class="btn-primary" style="width:auto;padding:0 16px;min-height:38px;font-size:13px;">
+            + Simulasi Log Cepat
+          </button>
+        </div>
+        <ul id="audit-list" style="padding-left:20px;font-size:14px;line-height:1.6;margin:0;"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

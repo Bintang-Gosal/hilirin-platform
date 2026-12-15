@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hilirin · Data, Pasar & Asumsi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 850px) { .two-col { grid-template-columns: 1fr; } }
+    .list-clean { padding-left: 18px; line-height: 1.7; font-size: 14px; color: #10201D; }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <nav id="sidebar-container" class="sidebar" aria-label="Navigasi utama"></nav>
+
+    <main class="main-content">
+      <header>
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;color:#0F766E;">Landasan Bisnis & Regulasi</span>
+        <h1 style="margin:4px 0;font-size:28px;font-weight:800;">Data, Pasar & Asumsi BMC</h1>
+        <p style="margin:0;font-size:14px;color:#4A5A56;">Ringkasan ukuran pasar IPAL industri Indonesia, pendorong regulasi, dan skema monetisasi Hilirin.</p>
+      </header>
+
+      <section class="two-col">
+        <div class="card">
+          <h2 style="margin-top:0;font-size:18px;color:#0F766E;">1. Pendorong Regulasi (Compliance Drivers)</h2>
+          <ul class="list-clean">
+            <li><strong>PermenLHK No. P.80/2019:</strong> Kewajiban pemantauan kualitas air limbah secara terus-menerus dan dalam jaringan (<strong>SPARING</strong>) bagi 12 sektor industri utama.</li>
+            <li><strong>PP No. 22 Tahun 2021:</strong> Pengetatan baku mutu air limbah serta sanksi administratif/pidana bagi pelanggaran pembuangan efluen ke badan air.</li>
+            <li><strong>Perpres No. 98 Tahun 2021:</strong> Nilai Ekonomi Karbon (NEK) yang membuka peluang monetisasi penangkapan gas metana (CH₄) dari kolam limbah organik.</li>
+            <li><strong>PROPER KLHK:</strong> Insentif peringkat Hijau & Emas bagi industri yang menerapkan efisiensi air dan daur ulang limbah.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0;font-size:18px;color:#0F766E;">2. Target Pasar Utama (Beachhead Market)</h2>
+          <ul class="list-clean">
+            <li><strong>Kawasan Industri Terpadu:</strong> 135+ kawasan industri di Indonesia (fokus awal koridor Bekasi–Cikarang–Karawang & Gresik–Sidoarjo) yang mengelola IPAL komunal.</li>
+            <li><strong>Agroindustri & PKS:</strong> 850+ Pabrik Kelapa Sawit (PKS) dan pabrik pengolahan makanan/minuman dengan beban organik (COD) tinggi dan potensi biogas besar.</li>
+            <li><strong>Manufaktur Tekstil & Kimia:</strong> Industri dengan konsumsi air proses tinggi yang membutuhkan substitusi air baku melalui reklamasi IPAL.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0;font-size:18px;color:#B45309;">3. Model Pendapatan (Revenue Streams)</h2>
+          <ul class="list-clean">
+            <li><strong>SaaS Berlangganan Bulanan:</strong> Biaya lisensi platform AI Autopilot & integrasi pelaporan SPARING berdasarkan kapasitas debit IPAL.</li>
+            <li><strong>Bagi Hasil Efisiensi (Performance Fee):</strong> 15%–20% dari nilai penghematan listrik aerasi dan bahan kimia yang terverifikasi.</li>
+            <li><strong>Komisi Transaksi Marketplace:</strong> 5%–10% *take-rate* dari penjualan air daur ulang, biometana, dan kredit karbon ke pembeli hilir.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0;font-size:18px;color:#B45309;">4. Asumsi Teknis & Finansial Dasar</h2>
+          <ul class="list-clean">
+            <li><strong>Integrasi Tanpa Bongkar Pipa:</strong> Menggunakan protokol Modbus/MQTT/OPC-UA dari sensor eksisting IPAL (*plug-and-play* dalam 14 hari).</li>
+            <li><strong>Efisiensi Energi Blower:</strong> Kontrol Dissolved Oxygen (DO) berbasis prediksi beban influen memangkas konsumsi daya aerasi 10%–18%.</li>
+            <li><strong>Payback Period Klien:</strong> Rata-rata balik modal biaya langganan di bawah 4 bulan sejak sistem beroperasi penuh.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script>
+    (async () => {
+      await initLayout('peluang');
+    })();
+  </script>
+</body>
+</html>

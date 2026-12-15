@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hilirin · Marketplace Hilir</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      padding: 8px 16px; border-radius: 99px; border: 1px solid #CBD6D2;
+      background: #FFFFFF; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .pill-btn.active { background: #0F766E; color: #FFFFFF; border-color: #0F766E; }
+    .market-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <nav id="sidebar-container" class="sidebar" aria-label="Navigasi utama"></nav>
+
+    <main class="main-content">
+      <header>
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;color:#0F766E;">Monetisasi Output IPAL</span>
+        <h1 style="margin:4px 0;font-size:28px;font-weight:800;">Marketplace Hilir</h1>
+        <p style="margin:0;font-size:14px;color:#4A5A56;">Salurkan air daur ulang, biometana, lumpur organik, dan kredit karbon terverifikasi ke pembeli industri.</p>
+      </header>
+
+      <div class="filter-bar">
+        <button class="pill-btn active" data-cat="all">Semua Komoditas</button>
+        <button class="pill-btn" data-cat="air">Air Daur Ulang</button>
+        <button class="pill-btn" data-cat="energi">Biogas & Energi</button>
+        <button class="pill-btn" data-cat="karbon">Kredit Karbon & Sludge</button>
+      </div>
+
+      <section class="market-grid" id="market-list"></section>
+    </main>
+  </div>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script>
+    (async () => {
+      const session = await initLayout('marketplace');
+      if (!session) return;
+
+      const listings = [
+        {
+          id: 'MKT-01', cat: 'air', tag: 'Air Proses & Cooling Tower',
+          title: 'Air Reklamasi UF/RO — KI Cikarang',
+          vol: '1.200 m³/hari tersedia', price: 'Rp 6.800 / m³',
+          spec: 'TDS < 120 ppm · COD < 10 mg/L · Kekeruhan < 1 NTU',
+          buyer: 'Permintaan aktif: 3 tenant manufaktur otomotif'
+        },
+        {
+          id: 'MKT-02', cat: 'energi', tag: 'Biogas Terkompresi',
+          title: 'Biometana Anaerobik — Pabrik Sawit Riau',
+          vol: '4.500 Nm³/hari', price: 'Rp 4.200 / Nm³',
+          spec: 'Kadar CH₄ > 62% · H₂S < 50 ppm (Scrubber aktif)',
+          buyer: 'Siap suplai boiler industri & genset gas'
+        },
+        {
+          id: 'MKT-03', cat: 'karbon', tag: 'Kredit Karbon (SRN PPI)',
+          title: 'Penangkapan Metana Laguna Terbuka',
+          vol: '1.850 tCO₂e terverifikasi', price: 'Rp 95.000 / tCO₂e',
+          spec: 'Metodologi IPCC · Audit SPARING & Flowmeter 24/7',
+          buyer: 'Minat beli dari perusahaan FMCG & perbankan'
+        },
+        {
+          id: 'MKT-04', cat: 'karbon', tag: 'Biosolid & Pupuk',
+          title: 'Sludge Kering Bebas Logam Berat',
+          vol: '18 ton/minggu', price: 'Rp 650.000 / ton',
+          spec: 'Kadar air < 20% · Lulus uji TCLP PP 22/2021',
+          buyer: 'Offtaker: Produsen pupuk kompos perkebunan'
+        }
+      ];
+
+      const container = document.getElementById('market-list');
+
+      function renderCards(filter) {
+        const filtered = filter === 'all' ? listings : listings.filter(i => i.cat === filter);
+        container.innerHTML = filtered.map(item => `
+          <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+            <div>
+              <span class="badge" style="background:#E6F4F1;color:#0F5F58;">${item.tag}</span>
+              <h3 style="margin:10px 0 4px;font-size:17px;font-weight:800;">${item.title}</h3>
+              <div class="mono" style="font-size:20px;font-weight:800;color:#0F766E;">${item.price}</div>
+              <div style="font-size:13px;font-weight:700;color:#10201D;margin-top:4px;">Kapasitas: ${item.vol}</div>
+              <p style="font-size:13px;color:#4A5A56;margin:10px 0;line-height:1.5;"><strong>Spesifikasi:</strong> ${item.spec}</p>
+              <div style="font-size:12px;color:#B45309;font-weight:600;">${item.buyer}</div>
+            </div>
+            <button class="btn-primary" onclick="ajukanKontrak('${item.id}', '${item.title}')">
+              Ajukan Offtake / Kontrak
+            </button>
+          </article>
+        `).join('');
+      }
+
+      window.ajukanKontrak = async (id, title) => {
+        const hash = Math.random().toString(16).substring(2, 10);
+        await supabaseClient.from('audit_logs').insert([{
+          user_id: session.user.id,
+          site_name: id,
+          tag: 'MARKETPLACE',
+          message: `Permintaan offtake diajukan untuk komoditas: ${title}.`,
+          hash_code: hash
+        }]);
+        alert(`Permintaan offtake untuk "${title}" berhasil dicatat ke Jejak Audit (#${hash}). Tim komersial Hilirin akan menghubungi pembeli.`);
+      };
+
+      document.querySelectorAll('.pill-btn').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderCards(btn.dataset.cat);
+        };
+      });
+
+      renderCards('all');
+    })();
+  </script>
+</body>
+</html>

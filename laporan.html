@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hilirin · Laporan & ESG</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #DCE3E0; }
+    th { background: #F8FAFC; font-size: 12px; text-transform: uppercase; color: #4A5A56; }
+    .status-ok { background: #E6F4F1; color: #0F5F58; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <nav id="sidebar-container" class="sidebar" aria-label="Navigasi utama"></nav>
+
+    <main class="main-content">
+      <header style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+        <div>
+          <span style="font-size:12px;font-weight:700;text-transform:uppercase;color:#0F766E;">Pelaporan Otomatis SIMPEL & SRN</span>
+          <h1 style="margin:4px 0;font-size:28px;font-weight:800;">Laporan Kepatuhan & ESG</h1>
+        </div>
+        <button id="btn-export-csv" class="btn-primary" style="width:auto;padding:0 18px;">
+          Unduh Laporan CSV (SPARING)
+        </button>
+      </header>
+
+      <section class="grid-4">
+        <div class="card">
+          <div style="font-size:13px;color:#4A5A56;font-weight:600;">Uptime Transmisi KLH</div>
+          <div class="mono" style="font-size:26px;font-weight:800;color:#0F766E;margin:6px 0;">99,8%</div>
+          <div style="font-size:12px;color:#4A5A56;">PermenLHK No. P.80/2019</div>
+        </div>
+        <div class="card">
+          <div style="font-size:13px;color:#4A5A56;font-weight:600;">Intensitas Air Daur Ulang</div>
+          <div class="mono" style="font-size:26px;font-weight:800;margin:6px 0;">42,4%</div>
+          <div style="font-size:12px;color:#4A5A56;">GRI 303-3 Water Withdrawal</div>
+        </div>
+        <div class="card">
+          <div style="font-size:13px;color:#4A5A56;font-weight:600;">Emisi Scope 1 Dihindari</div>
+          <div class="mono" style="font-size:26px;font-weight:800;color:#B45309;margin:6px 0;">1.240 tCO₂e</div>
+          <div style="font-size:12px;color:#4A5A56;">GRI 305-5 Reduction of GHG</div>
+        </div>
+        <div class="card">
+          <div style="font-size:13px;color:#4A5A56;font-weight:600;">Status PROPER</div>
+          <div class="mono" style="font-size:26px;font-weight:800;color:#0F766E;margin:6px 0;">HIJAU</div>
+          <div style="font-size:12px;color:#4A5A56;">Kandidat Beyond Compliance</div>
+        </div>
+      </section>
+
+      <section class="card" style="overflow-x:auto;">
+        <h2 style="margin-top:0;font-size:18px;">Rekapitulasi Parameter Baku Mutu (Rata-rata 30 Hari)</h2>
+        <table id="sparing-table">
+          <thead>
+            <tr>
+              <th>Lokasi IPAL</th>
+              <th>pH (6,0–9,0)</th>
+              <th>COD (Maks 100 mg/L)</th>
+              <th>TSS (Maks 100 mg/L)</th>
+              <th>NH₃-N (Maks 10 mg/L)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>KI Cikarang — Outlet 01</strong></td>
+              <td class="mono">7,2</td>
+              <td class="mono">48,5 mg/L</td>
+              <td class="mono">31,0 mg/L</td>
+              <td class="mono">2,4 mg/L</td>
+              <td><span class="status-ok">Memenuhi Baku Mutu</span></td>
+            </tr>
+            <tr>
+              <td><strong>KI Karawang — Outlet 02</strong></td>
+              <td class="mono">7,5</td>
+              <td class="mono">62,1 mg/L</td>
+              <td class="mono">44,2 mg/L</td>
+              <td class="mono">4,1 mg/L</td>
+              <td><span class="status-ok">Memenuhi Baku Mutu</span></td>
+            </tr>
+            <tr>
+              <td><strong>Pabrik Sawit Riau — Kolam 4</strong></td>
+              <td class="mono">7,1</td>
+              <td class="mono">74,8 mg/L</td>
+              <td class="mono">52,6 mg/L</td>
+              <td class="mono">3,8 mg/L</td>
+              <td><span class="status-ok">Memenuhi Baku Mutu</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script>
+    (async () => {
+      const session = await initLayout('laporan');
+      if (!session) return;
+
+      document.getElementById('btn-export-csv').onclick = () => {
+        const csvContent = [
+          ['Lokasi IPAL', 'pH', 'COD (mg/L)', 'TSS (mg/L)', 'NH3-N (mg/L)', 'Status'],
+          ['KI Cikarang - Outlet 01', '7.2', '48.5', '31.0', '2.4', 'Memenuhi Baku Mutu'],
+          ['KI Karawang - Outlet 02', '7.5', '62.1', '44.2', '4.1', 'Memenuhi Baku Mutu'],
+          ['Pabrik Sawit Riau - Kolam 4', '7.1', '74.8', '52.6', '3.8', 'Memenuhi Baku Mutu']
+        ].map(e => e.join(',')).join('\n');
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Laporan_SPARING_Hilirin.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+    })();
+  </script>
+</body>
+</html>
